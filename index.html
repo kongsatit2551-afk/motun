@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บันทึกรายรับรายจ่าย</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>💰 บันทึกรายรับรายจ่าย Buy หมูตุ๋นคนหล่อ</h1>
+
+        <input
+            type="text"
+            id="description"
+            placeholder="กรอกรายการ">
+
+        <input
+            type="number"
+            id="amount"
+            placeholder="จำนวนเงิน">
+
+        <select id="type">
+            <option value="income">📈 รายรับ</option>
+            <option value="expense">📉 รายจ่าย</option>
+        </select>
+
+        <button onclick="addTransaction()">
+            ➕ เพิ่มรายการ
+        </button>
+
+        <button onclick="clearData()">
+            🗑️ ล้างข้อมูลทั้งหมด
+        </button>
+
+        <div class="summary">
+
+            <div class="card">
+                <h3>📈 รายรับ</h3>
+                <p><span id="income">0</span> บาท</p>
+            </div>
+
+            <div class="card">
+                <h3>📉 รายจ่าย</h3>
+                <p><span id="expense">0</span> บาท</p>
+            </div>
+
+            <div class="card">
+                <h3>💵 คงเหลือ</h3>
+                <p><span id="balance">0</span> บาท</p>
+            </div>
+
+        </div>
+
+        <h2>📋 รายการล่าสุด 5 รายการ</h2>
+
+        <ul id="list"></ul>
+
+       <button id="showAllBtn" onclick="toggleAllTransactions()">
+    👀 ดูทั้งหมด
+</button>
+
+<div id="allTransactions" style="display:none;">
+    <h2>📑 รายการทั้งหมด</h2>
+    <ul id="allList"></ul>
+</div>
+
+        <h2>📊 สรุปรายรับรายจ่ายรายวัน</h2>
+
+        <div style="height:350px;">
+            <canvas id="expenseChart"></canvas>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
